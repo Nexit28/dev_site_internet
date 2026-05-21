@@ -1,0 +1,1080 @@
+/* Réinitialisation des marges et des paddings pour tout le document */
+html, body {
+    margin: 0;
+    padding: 0;
+    font-family: "Roboto Condensed", sans-serif; /* Police de caractère pour tout le document */
+}
+
+/* Classe pour centrer le contenu */
+.inner {
+    width: 80%;
+    margin: auto;
+}
+
+/* Styles pour le logo */
+.logo {
+    margin: -3px;
+    padding: 0;
+    color: rgb(0, 0, 0);
+    text-transform: uppercase; /* Mettre le texte en majuscules */
+    font-family: "Roboto Condensed", sans-serif;
+    font-weight: 900; /* Gras */
+    color: rgb(255, 100, 80); /* Couleur du texte */
+    text-shadow: -1px 0 black, 0 1px black, 1px 0 black, 0 -1px black; /* Ombre portée */
+    letter-spacing: 0.5px; /* Espacement entre les lettres */
+    font-size: 40px;
+    transition: transform 0.3s; /* Animation de transition lors du survol */
+}
+
+.logo:hover {
+    transform: scale(1.1); /* Agrandir le logo lors du survol */
+}
+
+/* Styles pour la barre de navigation */
+.menu {
+    width: 100%;
+    height: 50px;
+    line-height: 66px; /* Hauteur de ligne pour centrer verticalement le contenu */
+    background: rgba(0, 0, 0); /* Couleur de fond */
+    display: flex;
+    padding-bottom: 10px;
+}
+
+/* Positionnement du logo à gauche */
+.m-left {
+    float: left;
+}
+
+/* Styles pour le texte superposé sur la vidéo */
+#text-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* Centrer le texte */
+    text-align: center;
+}
+
+#text-overlay h1 {
+    font-size: 5em;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    font-family: "Roboto";
+    font-weight: 900;
+    font-family: "Roboto Condensed", sans-serif;
+    -webkit-background-clip: text;
+    background-clip: text;
+    background-image: linear-gradient(to right, #bf0a30, #ffffff, #00247d); /* Dégradé de couleurs pour le texte */
+    -webkit-text-fill-color: transparent; /* Rendre le texte transparent pour laisser apparaître le dégradé */
+}
+
+.hidden {
+    display: none; /* Cacher les éléments avec cette classe */
+}
+
+/* Positionnement des onglets à droite */
+.m-right {
+    float: right;
+}
+
+.m-right ul {
+    list-style: none; /* Supprimer les puces de la liste */
+    display: flex;
+    flex-wrap: wrap;
+    padding: 0;
+    margin: 0;
+}
+
+.m-right ul li {
+    padding: 0px 15px 0;
+    margin-bottom: 0;
+    height: 50px;
+    font-size: 15px;
+    position: relative; /* Positionner les éléments de manière relative pour le sous-menu */
+}
+
+/* Styles pour les liens de navigation */
+.m-link {
+    text-decoration: none;
+    color: rgb(255, 255, 255);
+    text-transform: uppercase;
+    font-weight: 700;
+    padding: 0;
+    margin: 0 15px;
+    transition: all 0.3s ease-in-out; /* Animation de transition lors du survol */
+    height: 62px;
+    display: inline-block;
+}
+
+.m-link:hover {
+    border-color: #ffffff /* Changer la couleur de la bordure lors du survol */
+}
+
+.m-link i {
+    margin-right: 10px; /* Espacement entre l'icône et le texte */
+}
+
+/* Styles pour le sous-menu */
+.dropdown_menu {
+    position: absolute;
+    display: none; /* Cacher le sous-menu par défaut */
+    background: rgba(0, 0, 0, 0.8); /* Couleur de fond semi-transparente */
+    width: 150px;
+    padding: 10px;
+    top: calc(100% - 2px); /* Positionner le sous-menu en dessous de l'élément parent */
+    z-index: 3; /* Placer le sous-menu au-dessus des autres éléments */
+}
+
+/* Afficher le sous-menu lors du survol de l'élément parent */
+.m-right ul li:hover .dropdown_menu {
+    display: block;
+    left: 0;
+}
+
+.dropdown_menu ul li {
+    padding: 7px 15px;
+    margin-bottom: 5px;
+}
+
+/* Ajuster l'espacement en haut des éléments "personnage" et "lieux" */
+.dropdown_menu ul li:first-child {
+    padding-top: 3px;
+}
+
+.dropdown_menu ul li:last-child {
+    padding-top: 3px;
+}
+
+.dropdown_menu ul li a {
+    text-decoration: none;
+    color: rgb(255, 255, 255);
+    text-transform: uppercase;
+    font-weight: 700;
+    padding: 0;
+    margin: 0 15px;
+    display: inline-block;
+    transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1.0); /* Animation de transition lors du survol */
+    transition-delay: 0.01s; /* Délai avant le début de l'animation */
+}
+
+/* Animation lors du survol des liens du sous-menu */
+.dropdown_menu ul li a:hover {
+    transform: translateY(-3px); /* Déplacer le lien vers le haut lors du survol */
+}
+
+/* Espacement entre les icônes et le texte dans le sous-menu */
+.dropdown_menu i {
+    margin-right: 5px;
+}
+
+/* Styles pour la vidéo de fond */
+#bg-video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ajuster la vidéo pour couvrir tout l'écran */
+    z-index: -1; /* Placer la vidéo en arrière-plan */
+}
+
+/* Styles pour le bouton de lecture de la vidéo */
+#play-button {
+    position: fixed;
+    bottom: 5px;
+    right: 20px;
+    z-index: 1; /* Placer le bouton au-dessus de la vidéo */
+    padding: 10px 20px;
+    background-color: rgb(255, 100, 80);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+}
+
+/* Styles pour le menu hamburger sur les petits écrans */
+.m-nav-toggle {
+    width: 40px;
+    height: 66px;
+    display: none; /* Cacher le menu hamburger par défaut */
+    align-items: center;
+    float: right;
+    cursor: pointer;
+}
+
+/* Styles pour les barres du menu hamburger */
+span.m-toggle-icon,
+span.m-toggle-icon:before,
+span.m-toggle-icon:after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 2px;
+    background: #fff;
+    position: relative;
+    transition: all 0.3s ease-in-out; /* Animation de transition lors de l'ouverture/fermeture du menu */
+}
+
+span.m-toggle-icon:before {
+    top: 12px;
+}
+
+span.m-toggle-icon:after {
+    top: -14px;
+}
+
+/* Animation du menu hamburger lors de l'ouverture */
+.m-right.is-open {
+    transform: translateX(0);
+}
+
+.m-nav-toggle.is-open span.m-toggle-icon {
+    background: transparent;
+}
+
+.m-nav-toggle.is-open span.m-toggle-icon:before,
+.m-nav-toggle.is-open span.m-toggle-icon:after {
+    transform-origin: center;
+    transform: rotate(45deg);
+    top: 0;
+}
+
+.m-nav-toggle.is-open span.m-toggle-icon:before {
+    transform: rotate(-45deg);
+}
+
+/* Styles pour le pied de page */
+footer a {
+    position: fixed; /* Positionner le lien en position fixe */
+    bottom: 0; /* Coller le lien en bas de la page */
+    left: 0; /* Coller le lien à gauche de la page */
+    width: 100%; /* Faire en sorte que le lien s'étende sur toute la largeur */
+    color: rgb(255, 100, 80); /* Couleur du texte */
+    text-align: left; /* Aligner le texte à gauche */
+    padding: 10px; /* Ajouter un espace intérieur de 10px */
+    font-family: 'Impact', sans-serif; /* Police de caractère */
+    font-size: 20px; /* Taille de la police */
+    text-transform: uppercase; /* Mettre le texte en majuscules */
+    letter-spacing: 2px; /* Espacement entre les lettres */
+    text-decoration: none; /* Supprimer le soulignement du lien */
+}
+
+/* Styles pour le conteneur du quiz */
+.quiz-container {
+    background-image: url('image/quiz5.gif'); /* Image de fond */
+    background-size: cover; /* Ajuster l'image pour couvrir tout le conteneur */
+    background-repeat: no-repeat; /* Empêcher la répétition de l'image */
+    border-radius: 10px; /* Arrondir les coins du conteneur */
+    box-shadow: 0 0 10px 2px rgba(0, 0, 0, 0.1); /* Ajouter une ombre portée */
+    width: 700px; /* Largeur du conteneur */
+    overflow: hidden; /* Masquer le contenu qui dépasse du conteneur */
+    position: absolute; /* Positionner le conteneur de manière absolue */
+    top: 50%; /* Centrer verticalement le conteneur */
+    left: 50%; /* Centrer horizontalement le conteneur */
+    transform: translate(-50%, -50%); /* Ajuster la position du conteneur */
+    z-index: 2; /* Placer le conteneur au-dessus des autres éléments */
+}
+
+/* Styles pour le bouton de soumission */
+#submit {
+    position: absolute; /* Positionner le bouton de manière absolue */
+    bottom: 0; /* Coller le bouton en bas du conteneur */
+    left: 0; /* Coller le bouton à gauche du conteneur */
+    width: 100%; /* Faire en sorte que le bouton s'étende sur toute la largeur */
+    padding: 15px 0; /* Ajouter un espace intérieur de 15px en haut et en bas */
+    background-color: rgb(0, 0, 0); /* Couleur de fond */
+    border: none; /* Supprimer la bordure */
+    color: rgb(255, 255, 255); /* Couleur du texte */
+    font-size: 1.1rem; /* Taille de la police */
+    font-family: 'Impact', sans-serif; /* Police de caractère */
+    cursor: pointer; /* Changer le curseur en pointeur lors du survol */
+    transition: background-color 0.3s; /* Animation de transition lors du survol */
+}
+
+#submit:hover {
+    background-color: rgb(255, 100, 80); /* Changer la couleur de fond lors du survol */
+    color: #ffffff; /* Changer la couleur du texte lors du survol */
+    transform: scale(1.05); /* Agrandir légèrement le bouton lors du survol */
+}
+
+/* Éviter la mise en évidence du bouton lorsqu'il est cliqué */
+#submit:focus {
+    outline: none; /* Supprimer le contour lors du focus */
+}
+
+/* Styles pour l'en-tête du quiz */
+.quiz-header {
+    padding: 4rem; /* Ajouter un espace intérieur de 4rem */
+    border: 5px solid rgba(0, 0, 0, 0.5); /* Ajouter une bordure semi-transparente */
+}
+
+/* Styles pour le titre */
+h2 {
+    padding: 1rem; /* Ajouter un espace intérieur de 1rem */
+    font-weight: 700; /* Mettre le texte en gras */
+    text-align: center; /* Centrer le texte */
+    margin: 0; /* Supprimer les marges par défaut */
+    font-family: 'Impact', sans-serif; /* Police de caractère */
+    font-size: 44px; /* Taille de la police */
+    text-transform: uppercase; /* Mettre le texte en majuscules */
+    letter-spacing: 2px; /* Espacement entre les lettres */
+    color: rgb(255, 255, 255); /* Couleur du texte */
+}
+
+.quiz-header ul {
+    list-style: none; /* Supprimer les puces de la liste */
+    padding: 0; /* Supprimer le padding par défaut */
+}
+
+.quiz-header ul li {
+    font-size: 1.2rem; /* Taille de la police */
+    margin: 1rem 0; /* Ajouter une marge de 1rem en haut et en bas */
+    color: #fff; /* Couleur du texte */
+    font-family: 'Roboto', sans-serif; /* Police de caractère */
+    text-transform: uppercase; /* Mettre le texte en majuscules */
+    padding-bottom: 5px; /* Ajouter un espace intérieur de 5px en bas */
+}
+
+/* Styles pour les labels des options de réponse */
+label[for="a"],
+label[for="b"],
+label[for="c"],
+label[for="d"] {
+    color: rgb(255, 255, 255); /* Couleur du texte */
+}
+
+.quiz-header ul li label {
+    cursor: pointer; /* Changer le curseur en pointeur lors du survol */
+}
+
+/* Styles pour le fond d'écran */
+.fond {
+    position: fixed; /* Positionner le fond de manière fixe */
+    top: 0; /* Coller le fond en haut de la page */
+    left: 0; /* Coller le fond à gauche de la page */
+    width: 100%; /* Faire en sorte que le fond s'étende sur toute la largeur */
+    height: 100%; /* Faire en sorte que le fond s'étende sur toute la hauteur */
+    background-image: url('image/boxing-ring-background-.jpg'); /* Image de fond */
+    background-size: cover; /* Ajuster l'image pour couvrir tout l'écran */
+    background-position: center; /* Centrer l'image */
+    backdrop-filter: blur(10px); /* Appliquer un flou à l'arrière-plan */
+    -webkit-backdrop-filter: blur(10px); /* Compatibilité avec les anciens navigateurs */
+    z-index: -1; /* Placer le fond derrière les autres éléments */
+}
+
+/* Styles pour la timeline */
+.timeline {
+    position: relative; /* Positionner la timeline de manière relative */
+    max-width: 1000px; /* Largeur maximale de la timeline */
+    margin: 100px auto; /* Centrer la timeline horizontalement et ajouter une marge de 100px en haut et en bas */
+}
+
+.contient {
+    padding: 10px 50px; /* Ajouter un espace intérieur de 10px en haut et en bas, et 50px à gauche et à droite */
+    position: relative; /* Positionner les conteneurs de manière relative */
+    width: 50%; /* Largeur des conteneurs */
+    animation: movedown 1s linear forwards; /* Animation pour faire descendre les conteneurs */
+    opacity: 0; /* Opacité initiale des conteneurs */
+}
+
+/* Animation pour faire descendre les conteneurs */
+@keyframes movedown {
+    0% {
+        opacity: 1; /* Opacité initiale */
+        transform: translateY(-30px); /* Déplacer les conteneurs vers le haut */
+    }
+    100% {
+        opacity: 1; /* Opacité finale */
+        transform: translateY(0px); /* Réinitialiser la position des conteneurs */
+    }
+}
+
+/* Délai d'animation pour chaque conteneur */
+.contient:nth-child(1) {
+    animation-delay: 0s; /* Aucun délai pour le premier conteneur */
+}
+
+.contient:nth-child(2) {
+    animation-delay: 1s; /* Délai de 1 seconde pour le deuxième conteneur */
+}
+
+.contient:nth-child(3) {
+    animation-delay: 2s; /* Délai de 2 secondes pour le troisième conteneur */
+}
+
+.contient:nth-child(4) {
+    animation-delay: 3s; /* Délai de 3 secondes pour le quatrième conteneur */
+}
+
+.contient:nth-child(5) {
+    animation-delay: 4s; /* Délai de 4 secondes pour le cinquième conteneur */
+}
+
+.contient:nth-child(6) {
+    animation-delay: 5s; /* Délai de 5 secondes pour le sixième conteneur */
+}
+
+.text-box {
+    padding: 20px 30px; /* Ajouter un espace intérieur de 20px en haut et en bas, et 30px à gauche et à droite */
+    background-color: rgba(18, 24, 43, 0.8); /* Couleur de fond semi-transparente */
+    position: relative; /* Positionner les boîtes de texte de manière relative */
+    border-radius: 6px; /* Arrondir les coins des boîtes de texte */
+    font-size: 15px; /* Taille de la police */
+}
+
+.left-contient {
+    right: 10%; /* Positionner les conteneurs de gauche à 10% de la droite */
+}
+
+.right-contient {
+    left: 50%; /* Positionner les conteneurs de droite à 50% de la gauche */
+}
+
+.contient img {
+    position: absolute; /* Positionner les images de manière absolue */
+    width: 40px; /* Largeur des images */
+    border-radius: 50%; /* Arrondir les images en forme de cercle */
+    right: -20px; /* Positionner les images à 20px de la droite des conteneurs de gauche */
+    top: 32px; /* Positionner les images à 32px du haut des conteneurs */
+    z-index: 10; /* Placer les images au-dessus des autres éléments */
+}
+
+.text-box h2 {
+    color: rgb(255, 255, 255); /* Couleur du texte */
+    font-weight: 900; /* Mettre le texte en gras */
+    text-transform: uppercase; /* Mettre le texte en majuscules */
+}
+
+.text-box {
+    display: inline-block; /* Afficher les boîtes de texte en ligne */
+    margin-bottom: 15px; /* Ajouter une marge de 15px en bas */
+    color: #fff; /* Couleur du texte */
+}
+
+.right-contient img {
+    left: -20px; /* Positionner les images à 20px de la gauche des conteneurs de droite */
+}
+
+.timeline::after {
+    content: ''; /* Contenu vide pour créer un élément */
+    position: absolute; /* Positionner l'élément de manière absolue */
+    width: 6px; /* Largeur de l'élément */
+    height: 100%; /* Hauteur de l'élément */
+    background-color: rgba(18, 24, 43, 0.8); /* Couleur de fond semi-transparente */
+    top: 0; /* Coller l'élément en haut */
+    left: 50%; /* Positionner l'élément à 50% de la gauche */
+    margin-left: -3px; /* Ajuster la position horizontale de l'élément */
+    z-index: -1; /* Placer l'élément derrière les autres éléments */
+    animation: moveline 6s linear forwards; /* Animation pour faire apparaître la ligne */
+}
+
+/* Animation pour faire apparaître la ligne */
+@keyframes moveline {
+    0% {
+        height: 0; /* Hauteur initiale de 0 */
+    }
+    100% {
+        height: 100%; /* Hauteur finale de 100% */
+    }
+}
+
+.left-contient-arrow {
+    height: 0; /* Hauteur initiale de 0 */
+    width: 0; /* Largeur initiale de 0 */
+    position: absolute; /* Positionner la flèche de manière absolue */
+    top: 28px; /* Positionner la flèche à 28px du haut */
+    z-index: 1; /* Placer la flèche au-dessus des autres éléments */
+    border-top: 15px solid transparent; /* Bordure supérieure transparente */
+    border-bottom: 15px solid transparent; /* Bordure inférieure transparente */
+    border-left: 15px solid rgba(18, 24, 43, 0.8); /* Bordure gauche de couleur semi-transparente */
+    right: -14px; /* Positionner la flèche à 14px de la droite des conteneurs de gauche */
+}
+
+.right-contient-arrow {
+    height: 0; /* Hauteur initiale de 0 */
+    width: 0; /* Largeur initiale de 0 */
+    position: absolute; /* Positionner la flèche de manière absolue */
+    top: 28px; /* Positionner la flèche à 28px du haut */
+    z-index: 1; /* Placer la flèche au-dessus des autres éléments */
+    border-top: 15px solid transparent; /* Bordure supérieure transparente */
+    border-bottom: 15px solid transparent; /* Bordure inférieure transparente */
+    border-right: 15px solid rgba(18, 24, 43, 0.8); /* Bordure droite de couleur semi-transparente */
+    left: -14px; /* Positionner la flèche à 14px de la gauche des conteneurs de droite */
+}
+
+.text-box small {
+    color: rgb(255, 255, 255); /* Couleur du texte */
+    font-weight: 900; /* Mettre le texte en gras */
+    text-transform: uppercase; /* Mettre le texte en majuscules */
+}
+
+
+/*parti formulaire*/
+#contact {
+    background-color: rgba(18, 24, 43, 0.8); /* Couleur de fond semi-transparente */
+    padding: 20px; /* Espace intérieur de 20px */
+    margin: 20px auto; /* Marge de 20px en haut et en bas, et centrage horizontal */
+    max-width: 600px; /* Largeur maximale de 600px */
+    border-radius: 10px; /* Coins arrondis */
+}
+
+#contact-label {
+    transition: color 0.3s; /* Transition de la couleur de texte sur 0.3s */
+}
+
+#contact-label:hover {
+    color: rgb(255, 100, 80); /* Couleur du texte au survol */
+}
+
+#contact h2 {
+    text-align: center; /* Centrer le texte */
+    margin-bottom: 20px; /* Marge inférieure de 20px */
+    color: white; /* Couleur du texte pour le titre */
+}
+
+.form-group {
+    margin-bottom: 20px; /* Marge inférieure de 20px */
+}
+
+.gender-options {
+    display: flex; /* Afficher les éléments en ligne */
+    align-items: center; /* Aligner les éléments au centre verticalement */
+}
+
+.gender-label {
+    margin-right: 15px; /* Marge à droite de 15px */
+}
+
+label {
+    display: block; /* Afficher les labels en bloc */
+    font-weight: bold; /* Mettre le texte en gras */
+    color: white; /* Couleur du texte pour les labels */
+    transition: color 0.3s; /* Transition de la couleur sur 0.3s */
+}
+
+label:hover {
+    color: rgb(255, 100, 80); /* Couleur du texte au survol */
+}
+
+input[type="text"],
+input[type="email"],
+textarea {
+    width: 100%; /* Largeur de 100% */
+    padding: 10px; /* Espace intérieur de 10px */
+    border-radius: 5px; /* Coins arrondis */
+    border: 1px solid #ccc; /* Bordure de 1px grise */
+    box-sizing: border-box; /* Inclure le padding dans la largeur totale */
+    background-color: #ffffff; /* Couleur de fond des champs */
+    color: #000000; /* Couleur du texte des champs */
+}
+
+textarea {
+    height: 150px; /* Hauteur de 150px pour la zone de texte */
+}
+
+button[type="submit"] {
+    background-color: rgba(18, 24, 43, 0.8); /* Couleur de fond semi-transparente */
+    color: white; /* Couleur du texte */
+    padding: 12px 20px; /* Espace intérieur de 12px en haut et en bas, et 20px à gauche et à droite */
+    border: none; /* Supprimer la bordure */
+    border-radius: 5px; /* Coins arrondis */
+    cursor: pointer; /* Changer le curseur en pointeur */
+    width: 100%; /* Largeur de 100% */
+    margin-top: 10px; /* Marge supérieure de 10px */
+}
+
+button[type="submit"]:hover {
+    background-color: rgb(255, 100, 80); /* Couleur de fond au survol */
+}
+
+.email-link {
+    color: white; /* Couleur du texte */
+    text-decoration: underline; /* Souligner le texte */
+    transition: text-decoration 0.3s, background-color 0.3s; /* Transition pour la décoration de texte et la couleur de fond */
+    padding: 5px 10px; /* Espace intérieur de 5px en haut et en bas, et 10px à gauche et à droite */
+    border-radius: 5px; /* Coins arrondis */
+}
+
+.email-link:hover {
+    text-decoration: none; /* Supprimer le soulignement au survol */
+    background-color: rgb(255, 100, 80); /* Couleur de fond au survol */
+}
+
+/* Style pour les boutons de survol */
+.button-hover {
+    background-color: transparent; /* Fond transparent */
+    border: 2px solid transparent; /* Bordure transparente de 2px */
+    transition: background-color 0.3s, border-color 0.3s; /* Transition pour la couleur de fond et la couleur de bordure */
+}
+
+.button-hover:hover {
+    background-color: rgb(255, 100, 80); /* Couleur de fond au survol */
+    border-color: rgb(255, 100, 80); /* Couleur de bordure au survol */
+}
+
+/* Styles pour la section des crédits */
+.credits-section {
+    padding: 50px 0; /* Espace intérieur de 50px en haut et en bas */
+}
+
+/* Styles pour le titre des crédits */
+.credits-section h2 {
+    text-align: center; /* Centrer le texte */
+    font-size: 2rem; /* Taille de police de 2rem */
+    margin-bottom: 30px; /* Marge inférieure de 30px */
+}
+
+/* Styles pour la grille de crédits */
+.credits-grid {
+    display: grid; /* Afficher la grille */
+    grid-template-columns: repeat(2, 1fr); /* Deux colonnes de largeur égale */
+    gap: 30px; /* Espace de 30px entre les éléments */
+    margin: 0 auto; /* Centrer la grille horizontalement */
+}
+
+/* Styles pour la carte de crédit */
+.credit-card {
+    background-color: rgba(18, 24, 43, 0.8); /* Couleur de fond semi-transparente */
+    padding: 20px; /* Espace intérieur de 20px */
+    border-radius: 10px; /* Coins arrondis */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Ombre portée */
+    text-align: center; /* Centrer le texte */
+}
+
+.credit-card img {
+    max-width: 100%; /* Largeur maximale de 100% */
+    border-radius: 50%; /* Arrondir l'image en forme de cercle */
+    margin-bottom: 20px; /* Marge inférieure de 20px */
+}
+
+/* Styles pour le nom dans la carte */
+.credit-card h3 {
+    font-size: 1.2rem; /* Taille de police de 1.2rem */
+    margin-bottom: 10px; /* Marge inférieure de 10px */
+    color: #ffffff; /* Couleur du texte */
+}
+
+/* Styles pour le rôle dans la carte */
+.credit-card p {
+    color: #ffffff; /* Couleur du texte */
+    font-size: 1rem; /* Taille de police de 1rem */
+    margin: 0; /* Supprimer les marges */
+}
+
+.credit-card h3:hover {
+    color: rgb(255, 100, 80); /* Couleur du texte au survol */
+}
+
+.credit-card p:hover {
+    color: rgb(255, 100, 80); /* Couleur du texte au survol */
+}
+
+.credit-card img:hover {
+    opacity: 0.8; /* Opacité de 0.8 au survol */
+}
+
+/* Styles pour la grille d'images de 6 cases */
+.image-grid {
+    display: grid; /* Afficher la grille */
+    grid-template-columns: repeat(3, 1fr); /* Trois colonnes de largeur égale */
+    gap: 20px; /* Espace de 20px entre les éléments */
+    padding: 20px; /* Espace intérieur de 20px */
+}
+
+/* Styles pour chaque case */
+.image-card {
+    position: relative; /* Position relative pour positionner le texte */
+    overflow: hidden; /* Masquer le débordement */
+    border-radius: 10px; /* Coins arrondis */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3); /* Ombre portée */
+    width: 350px; /* Largeur de 350px */
+    height: 450px; /* Hauteur de 450px */
+    border: 5px solid #000; /* Bordure de 5px noire */
+}
+
+/* Styles pour les images */
+.image-card img {
+    width: 100%; /* Largeur de 100% */
+    height: 100%; /* Hauteur de 100% */
+    object-fit: cover; /* Ajuster l'image pour couvrir la case */
+    transition: transform 0.3s; /* Transition pour l'effet de rotation */
+}
+
+/* Styles pour le texte */
+.image-card .text-overlay {
+    position: absolute; /* Position absolue pour superposer le texte */
+    top: 0; /* Coller le texte en haut */
+    left: 0; /* Coller le texte à gauche */
+    width: 100%; /* Largeur de 100% */
+    height: 100%; /* Hauteur de 100% */
+    background-color: rgba(0, 0, 0, 0.7); /* Couleur de fond semi-transparente */
+    color: #fff; /* Couleur du texte */
+    display: flex; /* Afficher le texte en ligne */
+    justify-content: center; /* Centrer horizontalement le texte */
+    align-items: center; /* Centrer verticalement le texte */
+    opacity: 0; /* Opacité initiale de 0 */
+    transition: opacity 0.3s; /* Transition pour l'opacité */
+    font-family: 'Roboto Slab', serif; /* Police de caractère */
+}
+
+/* Styles pour le texte au survol */
+.image-card:hover .text-overlay {
+    opacity: 1; /* Opacité de 1 au survol */
+}
+
+/* Styles pour l'effet de rotation au survol */
+.image-card:hover img {
+    transform: rotateY(180deg); /* Rotation de 180 degrés sur l'axe Y */
+}
+
+/* Styles pour le contenu des vidéos et collaborations */
+.content {
+    max-width: 800px; /* Largeur maximale de 800px */
+    width: 90%; /* Largeur de 90% */
+    padding: 20px; /* Espace intérieur de 20px */
+    box-sizing: border-box; /* Inclure le padding dans la largeur totale */
+    justify-content: center; /* Centrer horizontalement le contenu */
+    align-items: center; /* Centrer verticalement le contenu */
+    min-height: 100vh; /* Hauteur minimale de 100% de la hauteur de la fenêtre */
+    background-color: rgba(18, 24, 43, 0.8); /* Couleur de fond semi-transparente */
+    border-radius: 20px; /* Coins arrondis */
+    margin-left: auto; /* Marge à gauche automatique */
+    margin-right: auto; /* Marge à droite automatique */
+}
+
+.bande-annonces {
+    display: grid; /* Afficher la grille */
+    grid-template-columns: 1fr; /* Une seule colonne */
+    gap: 20px; /* Espace de 20px entre les éléments */
+    width: 100%; /* Largeur de 100% */
+    padding: 20px 0; /* Espace intérieur de 20px en haut et en bas */
+}
+
+.bande-annonce {
+    background-color: #000; /* Couleur de fond noire */
+    border: 1px solid #fff; /* Bordure de 1px blanche */
+    padding: 20px; /* Espace intérieur de 20px */
+    border-radius: 10px; /* Coins arrondis */
+    margin-bottom: 20px; /* Marge inférieure de 20px */
+    animation: fadeIn ease 0.5s; /* Animation de fondu */
+}
+
+/* Animation de fondu */
+@keyframes fadeIn {
+    0% {
+        opacity: 0; /* Opacité initiale de 0 */
+    }
+    100% {
+        opacity: 1; /* Opacité finale de 1 */
+    }
+}
+
+.bande-annonce iframe {
+    width: 100%; /* Largeur de 100% */
+    height: 200px; /* Hauteur de 200px */
+    border-radius: 10px; /* Coins arrondis */
+}
+
+.bande-annonce:hover {
+    background-color: #222; /* Couleur de fond au survol */
+}
+
+.bande-annonce h2 {
+    color: rgb(255, 100, 80); /* Couleur du texte */
+    font-family: 'Roboto Condensed', sans-serif; /* Police de caractère */
+    font-weight: bold; /* Mettre le texte en gras */
+    font-weight: 900; /* Mettre le texte en gras */
+    text-transform: uppercase; /* Mettre le texte en majuscules */
+    transition: color 0.3s ease; /* Transition pour la couleur du texte */
+    font-size: 37px;
+}
+
+.bande-annonce p {
+    color: #ffffff; /* Couleur du texte */
+}
+
+.bande-annonce h2:hover {
+    color: rgb(255, 255, 255); /* Couleur du texte au survol */
+}
+
+h1 {
+    color: rgb(255, 100, 80); /* Couleur du texte */
+    text-align: center; /* Centrer le texte */
+    margin-top: 40px; /* Marge supérieure de 40px */
+    margin-bottom: 20px; /* Marge inférieure de 20px */
+    letter-spacing: 2px; /* Espacement entre les lettres */
+    font-family: 'Roboto Condensed', sans-serif; /* Police de caractère */
+    font-weight: bold; /* Mettre le texte en gras */
+    font-weight: 900; /* Mettre le texte en gras */
+    text-transform: uppercase; /* Mettre le texte en majuscules */
+    transition: color 0.3s ease; /* Transition pour la couleur du texte */
+    font-size: 47px; /* Taille de police de 36px */
+}
+
+h1:hover {
+    color: rgb(255, 255, 255); /* Couleur du texte au survol */
+}
+
+
+/*lieux*/
+.slider {
+    position: relative; /* Position relative pour positionner les éléments enfants */
+    width: 60%; /* Largeur de 60% */
+    overflow: hidden; /* Masquer le débordement */
+    align-items: center; /* Centrer verticalement les éléments */
+    margin: 100px auto 0; /* Marge de 100px en haut, et centrage horizontal */
+}
+
+.images {
+    display: flex; /* Afficher les images en ligne */
+    width: 100%; /* Largeur de 100% */
+}
+
+.images img {
+    height: 400px; /* Hauteur de 400px */
+    width: 100%; /* Largeur de 100% */
+    transition: all 0.15s ease; /* Transition pour l'animation des images */
+}
+
+.images input {
+    display: none; /* Cacher les inputs */
+}
+
+.dots {
+    display: flex; /* Afficher les points en ligne */
+    justify-content: center; /* Centrer horizontalement les points */
+    margin: 5px; /* Marge de 5px */
+}
+
+.dots label {
+    height: 20px; /* Hauteur de 20px */
+    width: 20px; /* Largeur de 20px */
+    border-radius: 50%; /* Arrondir les points en forme de cercle */
+    border: solid #fff 3px; /* Bordure blanche de 3px */
+    cursor: pointer; /* Changer le curseur en pointeur */
+    transition: all 0.15s ease; /* Transition pour l'animation des points */
+    margin: 5px; /* Marge de 5px */
+}
+
+.dots label:hover {
+    background: #fff; /* Couleur de fond blanche au survol */
+}
+
+/* Styles pour les positions des images */
+#img1:checked ~ .m1 {
+    margin-left: 0; /* Aucune marge pour la première image */
+}
+
+#img2:checked ~ .m2 {
+    margin-left: -100%; /* Décaler la deuxième image de 100% vers la gauche */
+}
+
+#img3:checked ~ .m3 {
+    margin-left: -200%; /* Décaler la troisième image de 200% vers la gauche */
+}
+
+#img4:checked ~ .m4 {
+    margin-left: -300%; /* Décaler la quatrième image de 300% vers la gauche */
+}
+
+
+@media only screen and (max-width: 1440px) {
+    .menu {
+        height: auto;
+    }
+
+    .m-link {
+        height: auto;
+        padding: 10px 0;
+        margin: 0 10px;
+    }
+
+    .m-right {
+        position: absolute;
+        top: 66px;
+        right: 10px;
+        width: 200px;
+        height: 100%;
+        background: black;
+        transform: translateX(100%);
+        transition: all 0.3s ease-in-out;
+    }
+
+    .m-nav-toggle {
+        display: flex;
+    }
+
+    .timeline {
+        margin: 50px auto;
+    }
+
+    .timeline::after {
+        left: 31px;
+    }
+
+    .contient {
+        width: 100%;
+        padding-left: 80px;
+        padding-right: 25px;
+    }
+
+    .text-box {
+        font-size: 13px;
+    }
+
+    .text-box small {
+        margin-bottom: 10px;
+    }
+
+    .right-contient {
+        left: 0;
+    }
+
+    .left-contient img,
+    .right-contient img {
+        left: 10px;
+    }
+
+    .left-contient-arrow,
+    .right-contient-arrow {
+        border-right: 15px solid #fff;
+        border-left: 0;
+        left: -15px;
+    }
+}
+
+/* Styles pour les écrans de 425px et moins */
+@media (max-width: 425px) {
+    /* Masquer la navigation par défaut */
+    .m-right ul {
+      display: none;
+    }
+  
+    /* Afficher le menu burger */
+    .m-nav-toggle {
+      display: flex;
+      justify-content: flex-end;
+      padding: 10px;
+    }
+  
+    /* Styles pour le menu burger */
+    .m-nav-toggle span {
+      display: block;
+      width: 30px;
+      height: 3px;
+      background-color: #fff;
+      margin-bottom: 5px;
+      transition: transform 0.3s ease-in-out;
+    }
+  
+    /* Animation du menu burger au survol */
+    .m-nav-toggle:hover span:nth-child(1) {
+      transform: translateY(8px) rotate(45deg);
+    }
+  
+    .m-nav-toggle:hover span:nth-child(2) {
+      opacity: 0;
+    }
+  
+    .m-nav-toggle:hover span:nth-child(3) {
+      transform: translateY(-8px) rotate(-45deg);
+    }
+  
+    /* Afficher la navigation au survol du menu burger */
+    .m-nav-toggle:hover + .m-right ul {
+      display: flex;
+      flex-direction: column;
+      position: absolute;
+      top: 60px;
+      right: 0;
+      background-color: rgba(0, 0, 0, 0.8);
+      padding: 10px;
+      z-index: 1;
+    }
+  
+    .m-right ul li {
+      margin-bottom: 10px;
+    }
+  
+    /* Ajuster les styles pour les images, textes et logo */
+    .logo {
+      font-size: 30px;
+    }
+  
+    #text-overlay h1 {
+      font-size: 3em;
+    }
+  
+    .image-grid {
+      grid-template-columns: 1fr;
+    }
+  
+    .image-card {
+      width: 100%;
+      height: auto;
+    }
+  }
+
+@media only screen and (max-width: 728px) {
+    .menu {
+        height: auto;
+    }
+
+    .m-link {
+        height: auto;
+        padding: 10px 0;
+        margin: 0 10px;
+    }
+
+    .m-right {
+        position: absolute;
+        top: 66px;
+        right: 10px;
+        width: 150px;
+        height: 100%;
+        background: black;
+        transform: translateX(100%);
+        transition: all 0.3s ease-in-out;
+    }
+
+    .m-nav-toggle {
+        display: flex;
+    }
+
+    .timeline {
+        margin: 30px auto;
+    }
+
+    .timeline::after {
+        left: 21px;
+    }
+
+    .contient {
+        width: 100%;
+        padding-left: 60px;
+        padding-right: 20px;
+    }
+
+    .text-box {
+        font-size: 12px;
+    }
+
+    .text-box small {
+        margin-bottom: 8px;
+    }
+
+    .right-contient {
+        left: 0;
+    }
+
+    .left-contient img,
+    .right-contient img {
+        left: 8px;
+    }
+
+    .left-contient-arrow,
+    .right-contient-arrow {
+        border-right: 12px solid #fff;
+        border-left: 0;
+        left: -12px;
+    }
+}
+

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<!------ /// Page d'accueil \\\ ------>
+
+<html lang="fr">
+
+<head>
+    <!-- Encodage des caractères en UTF-8 -->
+    <meta charset="UTF-8" />
+    <!-- Réglage pour la mise en page responsive -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Titre de la page -->
+    <title>Rocky IV</title>
+    <!-- Description de la page -->
+    <meta name="description"
+        content="Site Rocky IV réalisé par Farid MEGHERAT dans le cadre d'un projet MM01 lors du semestre P24" />
+    <!-- Mots clés pour le SEO -->
+    <meta name="keywords" content="Projet,MM01, Rocky IV" />
+    <!-- Auteur du site -->
+    <meta name="author" content="Farid MEGHERAT" />
+    <!-- Lien vers le fichier CSS -->
+    <link rel="stylesheet" type="text/css" href="../style.css" />
+    <!-- Favicon du site -->
+    <link rel="icon" type="image/x-icon"
+        href="../image/gants-boxe-suspendus-materiel-competition-protection-main-illustration-vectorielle_1284-41868.jpeg">
+    <!-- Inclusion de jQuery -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" charset="UTF-8"></script>
+    <!-- Inclusion des icônes FontAwesome -->
+    <script src="https://kit.fontawesome.com/815072d522.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <!-- Fond de la page -->
+    <div class="fond"></div>
+    <header role="header">
+        <!-- Menu de navigation -->
+        <nav class="menu" role="navigation">
+            <div class="inner">
+                <div class="m-left">
+                    <!-- Logo du site -->
+                    <h1 class="logo">Rocky <span>IV</span></h1>
+                </div>
+                <div class="m-right">
+                    <ul>
+                        <!-- Lien vers l'accueil -->
+                        <li><a href="../index5.html" class="m-link"><i class="fa fa-home"
+                                    aria-hidden="true"></i>Accueil</a></li>
+
+                        <!-- Menu déroulant pour la base de données -->
+                        <li><a class="m-link"><i class="fa fa-user" aria-hidden="true"></i>Database</a>
+                            <div class="dropdown_menu">
+                                <ul>
+                                    <li><a href="../page/perso.html"><i class="fa-solid fa-circle-user"></i>Persos</a>
+                                    </li>
+                                    <li><a href="../page/lieux.html"><i class="fa-solid fa-location-dot"></i>Lieux</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </li>
+
+                        <!-- Menu déroulant pour l'univers du film -->
+                        <li><a class="m-link"><i class="fa fa-film" aria-hidden="true"></i>Univers</a>
+                            <div class="dropdown_menu">
+                                <ul>
+                                    <li><a href="../page/acteur.html"><i class="fa-solid fa-person"></i>Acteurs</a></li>
+                                    <li><a href="#"><i class="fa-solid fa-share"></i>Collab</a></li>
+                                    <li><a href="../page/film.html"><i class="fa-solid fa-camera"></i>Film</a></li>
+                                </ul>
+                            </div>
+                        </li>
+
+                        <!-- Menu déroulant pour les éléments multimédias -->
+                        <li><a class="m-link"><i class="fa-solid fa-list"></i>Multimédia</a>
+                            <div class="dropdown_menu">
+                                <ul>
+                                    <li><a href="../page/video.html"><i class="fa-solid fa-video"></i>Videos</a></li>
+                                </ul>
+                            </div>
+                        </li>
+
+                        <!-- Lien vers le quiz -->
+                        <li><a href="../page/Quizz.html" class="m-link"><i class="fa fa-question-circle"
+                                    aria-hidden="true"></i>Quizz</a></li>
+
+                        <!-- Menu déroulant pour le contact -->
+                        <li><a class="m-link"><i class="fa fa-envelope" aria-hidden="true"></i>Contact</a>
+                            <div class="dropdown_menu">
+                                <ul>
+                                    <li><a href="../page/formulaire.html"><i class="fa-solid fa-pen"></i>Forms</a></li>
+                                    <li><a href="../page/credit.html"><i class="fa-solid fa-handshake"></i>Credit</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Bouton pour basculer le menu en version mobile -->
+                <div class="m-nav-toggle">
+                    <span class="m-toggle-icon"></span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Audio de fond -->
+        <audio id="bg-audio" src="../vidéo et son/Vince DiCola - War (Rocky IV Enhanced Film Version).mp3"></audio>
+        <!-- Bouton pour contrôler l'audio -->
+        <button id="play-button"><i class="fa-sharp fa-solid fa-play"></i></button>
+
+        <script>
+            var audio = document.getElementById('bg-audio');
+            var playButton = document.getElementById('play-button');
+            var isPlaying = false; // Variable pour suivre l'état de la lecture de l'audio
+
+            playButton.addEventListener('click', function () {
+                if (!isPlaying) { // Si l'audio n'est pas en train de jouer
+                    audio.play(); // Démarrer la musique
+                    playButton.innerHTML = '<i class="fa-sharp fa-solid fa-pause"></i>'; // Changer l'icône du bouton en pause
+                    isPlaying = true; // Mettre à jour l'état de la lecture
+                } else { // Si l'audio est en train de jouer
+                    audio.pause(); // Mettre en pause la musique
+                    playButton.innerHTML = '<i class="fa-sharp fa-solid fa-play"></i>'; // Changer l'icône du bouton en lecture
+                    isPlaying = false; // Mettre à jour l'état de la lecture
+                }
+            });
+        </script>
+
+
+
+    </header>
+    <br><br>
+    <!-- Contenu principal -->
+    <div class="content">
+        <h1>Collaboration avec PlayStation</h1>
+        <div class="bande-annonces">
+            <div class="bande-annonce">
+                <h2>Trailer: Big Rumble Boxing</h2>
+                <p>Voici le trailer du jeu : Par les développeurs de Creed: Rise to Glory pour réalité virtuelle, Big
+                    Rumble Boxing: Creed Champions est la seconde collaboration entre Survios et MGM Studios Inc., qui
+                    vous apporte l'intensité de la boxe façon Creed sur console et PC pour la première fois.</p>
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/DgaQQH9kLRc" frameborder="0"
+                    allowfullscreen></iframe>
+            </div>
+            <div class="bande-annonce">
+                <h2>Trailer, Creed : Rise to Glory</h2>
+                <p>Creed : Rise to Glory est un jeu vidéo de boxe en réalité virtuelle. Il est sorti en 2018, par
+                    Survios. Le jeu est basé sur la franchise Rocky. Le jeu est compatible à la fois avec HTC Vive et
+                    Oculus Rift pour Microsoft Windows, l'Oculus Quest et avec le PlayStation VR pour PlayStation 4.</p>
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/5PvLg8mFVK4" frameborder="0"
+                    allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+    <br><br>
+
+    <!-- Inclusion du script JS -->
+    <script src="../app.js" charset="UTF-8"></script>
+
+    <!-- Pied de page -->
+    <footer>
+        <!-- Lien vers le haut de la page -->
+        <a href="#" onclick="scrollToTop(); return false;">Farid-MEGHERAT © 2024</a>
+    </footer>
+</body>
+
+</html>

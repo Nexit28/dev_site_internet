@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<!------ /// Page d'acceuil \\\ ------>
+
+<html lang="fr">
+
+<head>
+    <!-- Métadonnées de la page -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rocky IV</title>
+    <meta name="description"
+        content="Site Rocky IV  réalisé par Farid MEGHERAT dans le cadre d'un projet MM01 lors du semestre P24" />
+    <meta name="keywords" content="Projet,MM01, Rocky IV" />
+    <meta name="author" content="Farid MEGHERAT" />
+    <link rel="stylesheet" type="text/css" href="../style.CSS" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon"
+        href="../image/gants-boxe-suspendus-materiel-competition-protection-main-illustration-vectorielle_1284-41868.jpeg">
+
+    <!-- Scripts externes -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" charset="UTF-8"></script>
+    <script src="https://kit.fontawesome.com/815072d522.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <div class="fond"></div>
+    <header role="header">
+        <!-- Navigation -->
+        <nav class="menu" role="navigation">
+            <div class="inner">
+                <div class="m-left">
+                    <h1 class="logo">Rocky <span>IV</span></h1>
+                </div>
+                <div class="m-right">
+                    <ul>
+                        <!-- Liens de navigation -->
+                        <li><a href="../index5.html" class="m-link"><i class="fa fa-home"
+                                    aria-hidden="true"></i>Accueil</a></li>
+                        <li>
+                            <a class="m-link"><i class="fa fa-user" aria-hidden="true"></i>Database</a>
+                            <div class="dropdown_menu">
+                                <ul>
+                                    <li><a href="../page/perso.html"><i class="fa-solid fa-circle-user"></i>Persos</a>
+                                    </li>
+                                    <li><a href="../page/lieux.html"><i class="fa-solid fa-location-dot"></i>Lieux</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li>
+                            <a class="m-link"><i class="fa fa-film" aria-hidden="true"></i>Univers</a>
+                            <div class="dropdown_menu">
+                                <ul>
+                                    <li><a href="../page/acteur.html"><i class="fa-solid fa-person"></i>Acteurs</a></li>
+                                    <li><a href="../page/collab.html"><i class="fa-solid fa-share"></i>Collab</a></li>
+                                    <li><a href="../page/film.html"><i class="fa-solid fa-camera"></i>Film</a></li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li>
+                            <a class="m-link"><i class="fa-solid fa-list"></i>multimédia</a>
+                            <div class="dropdown_menu">
+                                <ul>
+                                    <li><a href="../page/video.html"><i class="fa-solid fa-video"></i>Videos</a></li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li><a href="../page/Quizz.html" class="m-link"><i class="fa fa-question-circle"
+                                    aria-hidden="true"></i>Quizz</a></li>
+                        <li>
+                            <a class="m-link"><i class="fa fa-envelope" aria-hidden="true"></i>Contact</a>
+                            <div class="dropdown_menu">
+                                <ul>
+                                    <li><a href="../page/formulaire.html"><i class="fa-solid fa-pen"></i>Forms</a></li>
+                                    <li><a href="#"><i class="fa-solid fa-handshake"></i>Credit</a></li>
+                                </ul>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="m-nav-toggle">
+                    <span class="m-toggle-icon"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Section des crédits -->
+    <section class="credits-section">
+        <div class="credits-grid">
+            <div class="credit-card">
+                <img src="../image/farid.png" alt="Crédit 1" />
+                <h3><a href="mailto:farid.megherat@utt.fr" class="email-link button-hover">Farid MEGHERAT</a></h3>
+                <p>Chef de projet</p>
+            </div>
+            <div class="credit-card">
+                <img src="../image/tim.png" alt="Crédit 2" />
+                <h3><a href="mailto:tim.prieur@utt.fr" class="email-link button-hover">Prieur Tim</a></h3>
+                <p>Client</p>
+            </div>
+            <div class="credit-card">
+                <img src="../image/arno.png" alt="Crédit 3" />
+                <h3><a href="mailto:arno.treffandier@utt.fr" class="email-link button-hover">TREFFANDIER Arno</a></h3>
+                <p>Relecteur</p>
+            </div>
+            <div class="credit-card">
+                <img src="../image/remi.png" alt="Crédit 4" />
+                <h3><a href="mailto:remi.poncin@utt.fr" class="email-link button-hover">PONCIN Remi</a></h3>
+                <p>Relecteur</p>
+            </div>
+        </div>
+    </section>
+
+    <script src="../app.js" charset="UTF-8"></script>
+
+    <!-- Pied de page -->
+    <footer>
+        <audio id="bg-audio" src="../vidéo et son/Vince DiCola - War (Rocky IV Enhanced Film Version).mp3"></audio>
+        <button id="play-button"><i class="fa-sharp fa-solid fa-play"></i></button>
+
+        <script>
+            // Script pour contrôler la lecture de l'audio
+            var audio = document.getElementById('bg-audio');
+            var playButton = document.getElementById('play-button');
+            var isPlaying = false; // Variable pour suivre l'état de la lecture de l'audio
+
+            playButton.addEventListener('click', function () {
+                if (!isPlaying) { // Si l'audio n'est pas en train de jouer
+                    audio.play(); // Démarrer la musique
+                    playButton.innerHTML = '<i class="fa-sharp fa-solid fa-pause"></i>'; // Changer l'icône du bouton en pause
+                    isPlaying = true; // Mettre à jour l'état de la lecture
+                } else { // Si l'audio est en train de jouer
+                    audio.pause(); // Mettre en pause la musique
+                    playButton.innerHTML = '<i class="fa-sharp fa-solid fa-play"></i>'; // Changer l'icône du bouton en lecture
+                    isPlaying = false; // Mettre à jour l'état de la lecture
+                }
+            });
+        </script>
+
+        <a href="#" onclick="scrollToTop(); return false;">Farid-MEGHERAT © 2024</a>
+        <!-- Pied de page -->
+    </footer>
+</body>
+
+</html>

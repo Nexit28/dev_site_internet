@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<!------ /// Page d'acceuil \\\ ------>
+
+<html lang="fr">
+
+<head>
+    <!-- Metadonnées du document -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rocky IV</title>
+    <meta name="description"
+        content="Site Rocky IV réalisé par Farid MEGHERAT dans le cadre d'un projet MM01 lors du semestre P24" />
+    <meta name="keywords" content="Projet,MM01, Rocky IV" />
+    <meta name="author" content="Farid MEGHERAT" />
+    <!-- Lien vers le fichier CSS -->
+    <link rel="stylesheet" type="text/css" href="../style.CSS" />
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon"
+        href="../image/gants-boxe-suspendus-materiel-competition-protection-main-illustration-vectorielle_1284-41868.jpeg">
+    <!-- Liens vers les scripts externes -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" charset="UTF-8"></script>
+    <script src="https://kit.fontawesome.com/815072d522.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <!-- Fond de la page -->
+    <div class="fond"></div>
+    <header role="header">
+        <!-- Navigation principale -->
+        <nav class="menu" role="navigation">
+            <div class="inner">
+                <!-- Logo du site -->
+                <div class="m-left">
+                    <h1 class="logo"> Rocky <span>IV</span></h1>
+                </div>
+                <!-- Liens du menu -->
+                <div class="m-right">
+                    <ul>
+                        <!-- Liens de navigation principaux -->
+                        <li><a href="../index5.html" class="m-link"><i class="fa fa-home"
+                                    aria-hidden="true"></i>Accueil</a></li>
+
+                        <li><a class="m-link"><i class="fa fa-user" aria-hidden="true"></i>Database</a>
+                            <div class="dropdown_menu">
+                                <ul>
+                                    <!-- Sous-menu Database -->
+                                    <li><a href="../page/perso.html"><i class="fa-solid fa-circle-user"></i>Persos</a>
+                                    </li>
+                                    <li><a href="../page/lieux.html"><i class="fa-solid fa-location-dot"></i>Lieux</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </li>
+
+                        <li><a class="m-link"><i class="fa fa-film" aria-hidden="true"></i>Univers</a>
+                            <div class="dropdown_menu">
+                                <ul>
+                                    <!-- Sous-menu Univers -->
+                                    <li><a href="../page/acteur.html"><i class="fa-solid fa-person"></i>Acteurs</a></li>
+                                    <li><a href="../page/collab.html"><i class="fa-solid fa-share"></i>Collab</a></li>
+                                    <li><a href="../page/film.html"><i class="fa-solid fa-camera"></i>Film</a></li>
+                                </ul>
+                            </div>
+                        </li>
+
+                        <li><a class="m-link"><i class="fa-solid fa-list"></i>multimédia</a>
+                            <div class="dropdown_menu">
+                                <ul>
+                                    <!-- Sous-menu multimédia -->
+                                    <li><a href="../page/video.html"><i class="fa-solid fa-video"></i>Videos</a></li>
+                                </ul>
+                            </div>
+                        </li>
+
+                        <li><a href="../page/Quizz.html" class="m-link"><i class="fa fa-question-circle"
+                                    aria-hidden="true"></i>Quizz</a></li>
+
+                        <li><a class="m-link"><i class="fa fa-envelope" aria-hidden="true"></i>Contact</a>
+                            <div class="dropdown_menu">
+                                <ul>
+                                    <!-- Sous-menu Contact -->
+                                    <li><a href="#"><i class="fa-solid fa-pen"></i>Forms</a></li>
+                                    <li><a href="../page/credit.html"><i class="fa-solid fa-handshake"></i>Credit</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <!-- Bouton de navigation mobile -->
+                <div class="m-nav-toggle">
+                    <span class="m-toggle-icon"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Formulaire de contact -->
+    <section id="contact">
+        <div class="container">
+            <h2><span id="contact-label">Contactez-moi</span></h2>
+            <form id="contact-form" method="post" action="traitement.php">
+                <!-- Assurez-vous que l'action pointe vers votre script de traitement de formulaire -->
+                <div class="form-group">
+                    <label for="name">Nom Prénom :</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email :</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="age">Âge :</label>
+                    <input type="number" id="age" name="age" required>
+                </div>
+                <div class="form-group">
+                    <label>Sexe :</label>
+                    <div>
+                        <!-- Options de genre -->
+                        <div class="gender-options">
+                            <input type="radio" id="male" name="gender" value="male" required>
+                            <label for="male">Homme</label>
+                            <input type="radio" id="female" name="gender" value="female" required>
+                            <label for="female">Femme</label>
+                            <input type="radio" id="other" name="gender" value="other" required>
+                            <label for="other">Autre</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Statut :</label>
+                    <select id="status" name="status" required>
+                        <option value="">Choisir...</option>
+                        <option value="student">Étudiant</option>
+                        <option value="teacher">Professeur</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message :</label>
+                    <textarea id="message" name="message" required></textarea>
+                </div>
+                <button type="submit">Envoyer</button>
+            </form>
+        </div>
+    </section>
+
+    <script src="../app.js" charset="UTF-8"></script>
+    <footer>
+        <!-- Audio de fond -->
+        <audio id="bg-audio" src="../vidéo et son/Vince DiCola - War (Rocky IV Enhanced Film Version).mp3"></audio>
+
+        <!-- Bouton de lecture/pause pour l'audio de fond -->
+        <button id="play-button"><i class="fa-sharp fa-solid fa-play"></i></button>
+
+        <script>
+            // Script pour contrôler la lecture de l'audio de fond
+            var audio = document.getElementById('bg-audio');
+            var playButton = document.getElementById('play-button');
+            var isPlaying = false; // Variable pour suivre l'état de la lecture de l'audio
+
+            playButton.addEventListener('click', function () {
+                if (!isPlaying) { // Si l'audio n'est pas en train de jouer
+                    audio.play(); // Démarrer la musique
+                    playButton.innerHTML = '<i class="fa-sharp fa-solid fa-pause"></i>'; // Changer l'icône du bouton en pause
+                    isPlaying = true; // Mettre à jour l'état de la lecture
+                } else { // Si l'audio est en train de jouer
+                    audio.pause(); // Mettre en pause la musique
+                    playButton.innerHTML = '<i class="fa-sharp fa-solid fa-play"></i>'; // Changer l'icône du bouton en lecture
+                    isPlaying = false; // Mettre à jour l'état de la lecture
+                }
+            });
+        </script>
+
+        <!-- Lien vers le haut de la page -->
+        <a href="#" onclick="scrollToTop(); return false;">Farid-MEGHERAT © 2024</a>
+        <!-- Pied de page -->
+    </footer>
+</body>
+
+</html>

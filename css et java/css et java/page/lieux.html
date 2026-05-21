@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <!-- Encodage des caractères pour prendre en charge les accents français -->
+    <meta charset="UTF-8" />
+    <!-- Configuration pour la mise en page responsive -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Titre de la page -->
+    <title>Rocky IV</title>
+    <!-- Description du site pour les moteurs de recherche -->
+    <meta name="description" content="Site Rocky IV réalisé par Farid MEGHERAT dans le cadre d'un projet MM01 lors du semestre P24" />
+    <!-- Mots-clés pour le SEO -->
+    <meta name="keywords" content="Projet,MM01, Rocky IV" />
+    <!-- Auteur du site -->
+    <meta name="author" content="Farid MEGHERAT" />
+    <!-- Lien vers le fichier CSS -->
+    <link rel="stylesheet" type="text/css" href="../style.CSS" />
+    <!-- Icône de la page -->
+    <link rel="icon" type="image/x-icon" href="../image/gants-boxe-suspendus-materiel-competition-protection-main-illustration-vectorielle_1284-41868.jpeg">
+    <!-- Inclusion de la bibliothèque jQuery -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" charset="UTF-8"></script>
+    <!-- Inclusion de la bibliothèque Font Awesome -->
+    <script src="https://kit.fontawesome.com/815072d522.js" crossorigin="anonymous"></script>
+    <!-- Styles CSS internes -->
+    <style>
+        .content {
+            max-width: 800px; /* Largeur maximale de l'élément */
+            width: 90%; /* Largeur de l'élément en pourcentage */
+            padding: 20px; /* Espacement interne */
+            box-sizing: border-box; /* Inclusion des bordures et des marges dans la largeur */
+            display: flex; /* Utilisation de Flexbox pour la mise en page */
+            flex-direction: column; /* Disposition en colonne */
+            justify-content: center; /* Centrage vertical */
+            align-items: center; /* Centrage horizontal */
+            min-height: 100vh; /* Hauteur minimale de la fenêtre */
+            background-color: rgba(18, 24, 43, 0.8); /* Couleur de fond */
+            border-radius: 20px; /* Bords arrondis */
+            margin-left: auto; /* Centrage horizontal */
+            margin-right: auto; /* Centrage horizontal */
+            overflow: hidden; /* Contenu débordant masqué */
+            position: relative; /* Position relative pour le positionnement interne */
+        }
+
+        .slider {
+            position: absolute; /* Position absolue pour l'animation */
+            top: 100%; /* Position de départ */
+            transform-origin: 50% 100%; /* Origine de la transformation */
+            animation: crawl 15s linear infinite; /* Animation */
+        }
+
+        .paused {
+            animation-play-state: paused !important; /* Pause de l'animation */
+        }
+
+        @keyframes crawl {
+            0% {
+                top: 100%; /* Début de l'animation */
+                transform: rotateX(20deg) translateZ(0); /* Transformation initiale */
+            }
+            70% {
+                top: -20%; /* Position intermédiaire */
+                transform: rotateX(25deg) translateZ(0); /* Transformation intermédiaire */
+            }
+            100% {
+                top: -25%; /* Fin de l'animation */
+                transform: rotateX(25deg) translateZ(0); /* Transformation finale */
+            }
+        }
+
+        .image-container {
+            width: 100%; /* Largeur maximale */
+            max-width: 800px; /* Largeur maximale fixe */
+            margin: auto; /* Centrage horizontal */
+        }
+
+        .image-with-text {
+            display: flex; /* Utilisation de Flexbox pour la mise en page */
+            align-items: center; /* Alignement vertical au centre */
+            justify-content: flex-start; /* Alignement horizontal au début */
+            margin: 20px 0; /* Espacement vertical */
+            background-color: rgba(0, 0, 0, 0.5); /* Couleur de fond */
+            padding: 10px; /* Espacement interne */
+            border-radius: 10px; /* Bords arrondis */
+        }
+
+        .image-with-text img {
+            width: 55%; /* Largeur de l'image */
+            border-radius: 10px; /* Bords arrondis */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Ombre portée */
+            transition: transform 0.3s ease; /* Animation de transformation */
+        }
+
+        .image-with-text img:hover {
+            transform: scale(1.05); /* Agrandissement au survol */
+        }
+
+        .image-with-text p {
+            margin-left: 20px; /* Espacement à gauche */
+            color: white; /* Couleur du texte */
+            font-size: 16px; /* Taille de la police */
+            flex: 1; /* Extension pour occuper l'espace restant */
+            text-align: left; /* Alignement du texte à gauche */
+            font-family: 'Roboto Condensed', sans-serif; /* Police de caractères */
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Arrière-plan -->
+    <div class="fond"></div>
+    <!-- En-tête -->
+    <header role="header">
+        <!-- Menu de navigation -->
+        <nav class="menu" role="navigation">
+            <div class="inner">
+                <div class="m-left">
+                    <!-- Logo du site -->
+                    <h1 class="logo"> Rocky <span>IV</span></h1>
+                </div>
+                <div class="m-right">
+                    <!-- Liens du menu -->
+                    <ul>
+                        <li><a href="../index5.html" class="m-link"><i class="fa fa-home" aria-hidden="true"></i>Accueil</a></li>
+                        <li><a class="m-link"><i class="fa fa-user" aria-hidden="true"></i>Database</a>
+                            <div class="dropdown_menu">
+                                <ul>
+                                    <li><a href="../page/perso.html"><i class="fa-solid fa-circle-user"></i>Persos</a></li>
+                                    <li><a href="#"><i class="fa-solid fa-location-dot"></i>Lieux</a></li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li><a class="m-link"><i class="fa fa-film" aria-hidden="true"></i>Univers</a>
+                            <div class="dropdown_menu">
+                                <ul>
+                                    <li><a href="../page/acteur.html"><i class="fa-solid fa-person"></i>Acteurs</a></li>
+                                    <li><a href="../page/collab.html"><i class="fa-solid fa-share"></i>Collab</a></li>
+                                    <li><a href="../page/film.html"><i class="fa-solid fa-camera"></i>Film</a></li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li><a class="m-link"><i class="fa-solid fa-list"></i>multimédia</a>
+                            <div class="dropdown_menu">
+                                <ul>
+                                    <li><a href="../page/video.html"><i class="fa-solid fa-video"></i>Videos</a></li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li><a href="../page/Quizz.html" class="m-link"><i class="fa fa-question-circle" aria-hidden="true"></i>Quizz</a></li>
+                        <li><a class="m-link"><i class="fa fa-envelope" aria-hidden="true"></i>Contact</a>
+                            <div class="dropdown_menu">
+                                <ul>
+                                    <li><a href="../page/formulaire.html"><i class="fa-solid fa-pen"></i>Forms</a></li>
+                                    <li><a href="../page/credit.html"><i class="fa-solid fa-handshake"></i>Credit</a></li>
+                                </ul>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="m-nav-toggle">
+                    <!-- Bouton de navigation mobile -->
+                    <span class="m-toggle-icon"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <br><br>
+    <!-- Contenu principal -->
+    <div class="content">
+        <!-- Animation de défilement -->
+        <div class="slider">
+            <div class="image-container">
+                <!-- Images avec texte -->
+                <div class="image-with-text">
+                    <img src="../image/lieux1.png" alt="Image 1">
+                    <p>La période d'entraînement de Rocky, censée se passer en Russie, a été en fait tournée dans le Parc national de Grand Teton à Jackson Hole, dans le Wyoming.</p>
+                </div>
+                <div class="image-with-text">
+                    <img src="../image/lieux2.png" alt="Image 2">
+                    <p>Maison ou vivent Rocky, sa femme, son fils et son ami poli.</p>
+                </div>
+                <div class="image-with-text">
+                    <img src="../image/lieux3.png" alt="Image 3">
+                    <p>Le MGM Grand Las Vegas est le lieu ou Drago et Apollo s'affrontent.</p>
+                </div>
+                <div class="image-with-text">
+                    <img src="../image/lieux4.png" alt="Image 4">
+                    <p>Arène à Moscou ou se déroule le combat entre Drago et Rocky.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        // Pauser l'animation lors du survol d'une image
+        document.querySelectorAll('.image-container img').forEach(img => {
+            img.addEventListener('mouseover', () => {
+                document.querySelector('.slider').classList.add('paused');
+            });
+            img.addEventListener('mouseout', () => {
+                document.querySelector('.slider').classList.remove('paused');
+            });
+        });
+    </script>
+    <br><br>
+    <script src="../app.js" charset="UTF-8"></script>
+    <!-- Pied de page -->
+    <footer>
+        <!-- Audio de fond -->
+        <audio id="bg-audio" src="../vidéo et son/Vince DiCola - War (Rocky IV Enhanced Film Version).mp3"></audio>
+        <!-- Bouton de lecture/pause pour l'audio -->
+        <button id="play-button"><i class="fa-sharp fa-solid fa-play"></i></button>
+        <script>
+            // Script pour le bouton de lecture/pause de l'audio
+            var audio = document.getElementById('bg-audio');
+            var playButton = document.getElementById('play-button');
+            var isPlaying = false; // Variable pour suivre l'état de la lecture de l'audio
+            playButton.addEventListener('click', function () {
+                if (!isPlaying) { // Si l'audio n'est pas en train de jouer
+                    audio.play(); // Démarrer la musique
+                    playButton.innerHTML = '<i class="fa-sharp fa-solid fa-pause"></i>'; // Changer l'icône du bouton en pause
+                    isPlaying = true; // Mettre à jour l'état de la lecture
+                } else { // Si l'audio est en train de jouer
+                    audio.pause(); // Mettre en pause la musique
+                    playButton.innerHTML = '<i class="fa-sharp fa-solid fa-play"></i>'; // Changer l'icône du bouton en lecture
+                    isPlaying = false; // Mettre à jour l'état de la lecture
+                }
+            });
+        </script>
+        <!-- Lien de copyright -->
+        <a href="#" onclick="scrollToTop(); return false;">Farid-MEGHERAT © 2024</a>
+    </footer>
+   
+</body>
+
+</html>
